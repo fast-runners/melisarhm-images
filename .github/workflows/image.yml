@@ -1,0 +1,17 @@
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Runner label to use for runs-on'
+        required: true
+  
+jobs: 
+  build:
+    runs-on: ${{ github.event.inputs.runner }}
+    snapshot: 
+        image-name: fast-runners-custom-image
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Print runner label
+        run: echo "Running on runner ${{ github.event.inputs.runner }}"
